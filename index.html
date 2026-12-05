@@ -71,6 +71,10 @@
       font-weight: 600;
     }
 
+    .field.is-required-empty > label {
+      color: #b42318;
+    }
+
     .req-star {
       color: #b42318;
       font-weight: 700;
@@ -98,6 +102,7 @@
     .field input.invalid {
       border-color: #b42318;
       background: #fff8f8;
+      box-shadow: 0 0 0 2px rgba(180, 35, 24, 0.14);
     }
 
     .field input[type="file"] {
@@ -121,26 +126,6 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-    }
-
-    .vip-box {
-      background: #faf8f5;
-      border: 1px dashed var(--line);
-      border-radius: 10px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .vip-status {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .vip-status.active {
-      color: #1b6b3a;
-      font-weight: 600;
     }
 
     .validation-msg {
@@ -268,21 +253,13 @@
       color: var(--ink);
     }
 
-    .privacy-modal ul {
-      margin: 6px 0 10px;
-      padding-left: 18px;
-      font-size: 13px;
-      line-height: 1.5;
-      color: #3a3732;
-    }
-
-    /* Область предпросмотра с пропорциональным масштабированием листа */
+    /* Область предпросмотра */
     .preview-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      min-height: 420px;
+      min-height: 360px;
       width: 100%;
       max-width: 100%;
       min-width: 0;
@@ -296,7 +273,7 @@
     .format-badge {
       font-size: 12px;
       color: #4f4a43;
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.85);
       padding: 5px 12px;
       border-radius: 999px;
       margin-bottom: 14px;
@@ -307,15 +284,16 @@
 
     .stage-scaler {
       position: relative;
-      width: 100%;
+      margin: 0 auto;
       overflow: hidden;
+      flex-shrink: 0;
     }
 
     .cert-sheet {
       position: absolute;
       top: 0;
-      left: 50%;
-      transform-origin: top center;
+      left: 0;
+      transform-origin: 0 0;
       flex-shrink: 0;
     }
 
@@ -323,9 +301,7 @@
       display: none !important;
     }
 
-    /* ============================================================
-       ВАРИАНТ 1: ГОРИЗОНТАЛЬНЫЙ СЕРТИФИКАТ (КЛАССИКА С РАМКОЙ) — ЗАФИКСИРОВАН
-       ============================================================ */
+    /* ВАРИАНТ 1: ГОРИЗОНТАЛЬНЫЙ СЕРТИФИКАТ */
     .cert-sheet.theme-classic {
       width: 960px;
       height: 678px;
@@ -346,10 +322,7 @@
       row-gap: 10px;
     }
 
-    .theme-classic .cert-header {
-      text-align: center;
-    }
-
+    .theme-classic .cert-header { text-align: center; }
     .theme-classic .cert-title {
       font-family: 'Cormorant Garamond', 'PT Serif', Georgia, serif;
       font-size: 36px;
@@ -360,11 +333,7 @@
       line-height: 1.15;
       color: #161616;
     }
-
-    .theme-classic .cert-subtitle-inline {
-      display: none;
-    }
-
+    .theme-classic .cert-subtitle-inline { display: none; }
     .theme-classic .cert-comment-slot {
       display: flex;
       align-items: center;
@@ -373,7 +342,6 @@
       max-height: 56px;
       overflow: hidden;
     }
-
     .theme-classic .cert-comment {
       text-align: center;
       font-size: 13px;
@@ -383,7 +351,6 @@
       max-width: 660px;
       margin: 0 auto;
     }
-
     .theme-classic .cert-center {
       display: grid;
       grid-template-columns: 1fr 2px 270px;
@@ -392,155 +359,35 @@
       min-height: 0;
       padding: 4px 12px;
     }
-
-    .theme-classic .cert-center.no-art {
-      grid-template-columns: 1fr;
-      justify-items: center;
-    }
-
-    .theme-classic .cert-fields {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      width: 100%;
-    }
-
-    .theme-classic .cert-center.no-art .cert-fields {
-      max-width: 560px;
-    }
-
-    .theme-classic .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .theme-classic .field-line {
-      font-size: 15px;
-      line-height: 1.35;
-      color: #161616;
-      word-break: break-word;
-    }
-
-    .theme-classic .field-line strong {
-      font-weight: 700;
-    }
-
-    .theme-classic .cert-divider {
-      width: 2px;
-      height: 235px;
-      background: #161616;
-      justify-self: center;
-    }
-
-    .theme-classic .cert-center.no-art .cert-divider {
-      display: none;
-    }
-
+    .theme-classic .cert-center.no-art { grid-template-columns: 1fr; justify-items: center; }
+    .theme-classic .cert-fields { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+    .theme-classic .cert-center.no-art .cert-fields { max-width: 560px; }
+    .theme-classic .field-group { display: flex; flex-direction: column; gap: 6px; }
+    .theme-classic .field-line { font-size: 15px; line-height: 1.35; color: #161616; word-break: break-word; }
+    .theme-classic .field-line strong { font-weight: 700; }
+    .theme-classic .cert-divider { width: 2px; height: 235px; background: #161616; justify-self: center; }
+    .theme-classic .cert-center.no-art .cert-divider { display: none; }
     .theme-classic .art-slot {
-      width: 265px;
-      height: 265px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #ffffff;
-      border: 1px solid #dadad6;
-      overflow: hidden;
-      transition: width 0.15s ease, height 0.15s ease;
+      width: 265px; height: 265px; display: flex; align-items: center; justify-content: center;
+      background: #ffffff; border: 1px solid #dadad6; overflow: hidden;
     }
-
-    .theme-classic .art-slot[data-art-orient="landscape"] {
-      width: 280px;
-      height: 196px;
-    }
-
-    .theme-classic .art-slot[data-art-orient="portrait"] {
-      width: 215px;
-      height: 285px;
-    }
-
-    .theme-classic .art-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
+    .theme-classic .art-slot[data-art-orient="landscape"] { width: 280px; height: 196px; }
+    .theme-classic .art-slot[data-art-orient="portrait"] { width: 215px; height: 285px; }
+    .theme-classic .art-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .theme-classic .cert-bottom {
-      display: grid;
-      grid-template-columns: 1fr 2px 270px;
-      column-gap: 38px;
-      align-items: end;
-      padding: 0 12px;
+      display: grid; grid-template-columns: 1fr 2px 270px; column-gap: 38px; align-items: end; padding: 0 12px;
     }
+    .theme-classic .cert-bottom.no-art { grid-template-columns: 1fr; }
+    .theme-classic .sign-col { grid-column: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+    .theme-classic .cert-bottom.no-art .sign-col { grid-column: auto; }
+    .theme-classic .sign-area { width: 290px; height: 76px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; }
+    .theme-classic .sign-area img { max-height: 72px; max-width: 285px; width: auto; height: auto; object-fit: contain; mix-blend-mode: multiply; display: block; }
+    .theme-classic .bottom-label { font-size: 15px; color: #161616; margin-top: 2px; }
+    .theme-classic .cert-meta-bar { display: flex; justify-content: space-between; align-items: center; padding: 4px 12px 0; min-height: 40px; }
+    .theme-classic .workshop-badge { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10.5px; color: #6b6862; }
+    .theme-classic .logo-slot img { max-height: 92px; max-width: 180px; width: auto; height: auto; object-fit: contain; display: block; }
 
-    .theme-classic .cert-bottom.no-art {
-      grid-template-columns: 1fr;
-    }
-
-    .theme-classic .sign-col {
-      grid-column: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-    }
-
-    .theme-classic .cert-bottom.no-art .sign-col {
-      grid-column: auto;
-    }
-
-    .theme-classic .sign-area {
-      width: 290px;
-      height: 76px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding-bottom: 4px;
-    }
-
-    .theme-classic .sign-area img {
-      max-height: 72px;
-      max-width: 285px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      mix-blend-mode: multiply;
-      display: block;
-    }
-
-    .theme-classic .bottom-label {
-      font-size: 15px;
-      color: #161616;
-      margin-top: 2px;
-    }
-
-    .theme-classic .cert-meta-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 4px 12px 0;
-      min-height: 40px;
-    }
-
-    .theme-classic .workshop-badge {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 10.5px;
-      color: #6b6862;
-    }
-
-    .theme-classic .logo-slot img {
-      max-height: 92px;
-      max-width: 180px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      display: block;
-    }
-
-    /* ============================================================
-       ВАРИАНТ 2: ВЕРТИКАЛЬНЫЙ СЕРТИФИКАТ (ПО РЕФЕРЕНСУ 2) — ЗАФИКСИРОВАН
-       ============================================================ */
+    /* ВАРИАНТ 2: ВЕРТИКАЛЬНЫЙ СЕРТИФИКАТ */
     .cert-sheet.theme-editorial {
       width: 678px;
       height: 960px;
@@ -550,1169 +397,189 @@
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
       font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
     }
-
     .theme-editorial .cert-border {
-      width: 100%;
-      height: 100%;
-      display: grid;
-      grid-template-columns: 76px minmax(0, 1fr);
-      column-gap: 24px;
-      align-items: stretch;
+      width: 100%; height: 100%; display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 24px; align-items: stretch;
     }
-
     .theme-editorial .cert-header {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding-right: 14px;
-      border-right: 1.5px solid #2b2926;
-      overflow: hidden;
+      position: relative; display: flex; align-items: center; justify-content: center; padding-right: 14px; border-right: 1.5px solid #2b2926; overflow: hidden;
     }
-
     .theme-editorial .cert-title {
-      position: relative;
-      display: inline-block;
-      transform: rotate(-90deg);
-      transform-origin: center center;
-      font-family: 'Cormorant Garamond', 'PT Serif', Georgia, serif;
-      font-size: 36px;
-      font-weight: 400;
-      line-height: 1.05;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      margin: 0;
-      color: #1b1a18;
-      white-space: nowrap;
+      position: relative; display: inline-block; transform: rotate(-90deg); transform-origin: center center;
+      font-family: 'Cormorant Garamond', 'PT Serif', Georgia, serif; font-size: 36px; font-weight: 400; line-height: 1.05; letter-spacing: 0.14em;
+      text-transform: uppercase; margin: 0; color: #1b1a18; white-space: nowrap;
     }
-
-    .theme-editorial .cert-subtitle-inline {
-      display: none;
-    }
-
-    .theme-editorial .ed-right {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-width: 0;
-      min-height: 0;
-      padding-top: 2px;
-    }
-
-    .theme-editorial .cert-center {
-      display: block;
-      min-width: 0;
-    }
-
-    .theme-editorial .cert-fields {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      min-width: 0;
-    }
-
-    .theme-editorial .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      min-width: 0;
-    }
-
+    .theme-editorial .cert-subtitle-inline { display: none; }
+    .theme-editorial .ed-right { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; min-height: 0; padding-top: 2px; }
+    .theme-editorial .cert-center { display: block; min-width: 0; }
+    .theme-editorial .cert-fields, .theme-editorial .field-group { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
     .theme-editorial .field-line {
-      font-size: 13px;
-      line-height: 1.4;
-      color: #22201d;
-      padding-bottom: 6px;
-      border-bottom: 1px solid #c9c4ba;
-      overflow-wrap: anywhere;
-      word-break: break-word;
+      font-size: 13px; line-height: 1.4; color: #22201d; padding-bottom: 6px; border-bottom: 1px solid #c9c4ba;
+      overflow-wrap: anywhere; word-break: break-word;
     }
-
-    .theme-editorial .field-line strong {
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      font-size: 11px;
-      color: #3a3732;
-      margin-right: 6px;
-    }
-
-    .theme-editorial .cert-divider {
-      display: none;
-    }
-
-    .theme-editorial .cert-comment-slot {
-      min-height: 0;
-      max-height: 46px;
-      overflow: hidden;
-      margin-top: 6px;
-    }
-
-    .theme-editorial .cert-comment {
-      font-size: 11px;
-      line-height: 1.45;
-      color: #5c574f;
-      letter-spacing: 0.02em;
-      margin: 0;
-    }
-
+    .theme-editorial .field-line strong { font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px; color: #3a3732; margin-right: 6px; }
+    .theme-editorial .cert-divider { display: none; }
+    .theme-editorial .cert-comment-slot { min-height: 0; max-height: 46px; overflow: hidden; margin-top: 6px; }
+    .theme-editorial .cert-comment { font-size: 11px; line-height: 1.45; color: #5c574f; letter-spacing: 0.02em; margin: 0; }
     .theme-editorial .art-slot {
-      width: 210px;
-      height: 210px;
-      margin: 12px auto 6px;
-      background: #ffffff;
-      border: 1px solid #cbc6bc;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      transition: width 0.15s ease, height 0.15s ease;
+      width: 210px; height: 210px; margin: 12px auto 6px; background: #ffffff; border: 1px solid #cbc6bc;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
+    .theme-editorial .art-slot[data-art-orient="landscape"] { width: 260px; height: 175px; }
+    .theme-editorial .art-slot[data-art-orient="portrait"] { width: 185px; height: 245px; }
+    .theme-editorial .art-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .theme-editorial .cert-bottom { display: flex; justify-content: center; align-items: flex-end; margin-top: 4px; }
+    .theme-editorial .sign-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+    .theme-editorial .sign-area { width: 300px; height: 70px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid #9e988e; padding-bottom: 3px; }
+    .theme-editorial .sign-area img { max-height: 66px; max-width: 290px; width: auto; height: auto; object-fit: contain; mix-blend-mode: multiply; display: block; }
+    .theme-editorial .bottom-label { font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #2c2925; margin-top: 5px; }
+    .theme-editorial .cert-meta-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 8px; min-height: 48px; }
+    .theme-editorial .workshop-badge { font-size: 10.5px; line-height: 1.4; letter-spacing: 0.04em; color: #625d55; max-width: 320px; }
+    .theme-editorial .logo-slot { flex-shrink: 0; }
+    .theme-editorial .logo-slot img { max-height: 92px; max-width: 180px; width: auto; height: auto; object-fit: contain; display: block; }
 
-    .theme-editorial .art-slot[data-art-orient="landscape"] {
-      width: 260px;
-      height: 175px;
-    }
-
-    .theme-editorial .art-slot[data-art-orient="portrait"] {
-      width: 185px;
-      height: 245px;
-    }
-
-    .theme-editorial .art-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .theme-editorial .cert-bottom {
-      display: flex;
-      justify-content: center;
-      align-items: flex-end;
-      margin-top: 4px;
-    }
-
-    .theme-editorial .sign-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-    }
-
-    .theme-editorial .sign-area {
-      width: 300px;
-      height: 70px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      border-bottom: 1px solid #9e988e;
-      padding-bottom: 3px;
-    }
-
-    .theme-editorial .sign-area img {
-      max-height: 66px;
-      max-width: 290px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      mix-blend-mode: multiply;
-      display: block;
-    }
-
-    .theme-editorial .bottom-label {
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #2c2925;
-      margin-top: 5px;
-    }
-
-    .theme-editorial .cert-meta-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
-      margin-top: 8px;
-      min-height: 48px;
-    }
-
-    .theme-editorial .workshop-badge {
-      font-size: 10.5px;
-      line-height: 1.4;
-      letter-spacing: 0.04em;
-      color: #625d55;
-      max-width: 320px;
-    }
-
-    .theme-editorial .logo-slot {
-      flex-shrink: 0;
-    }
-
-    .theme-editorial .logo-slot img {
-      max-height: 92px;
-      max-width: 180px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      display: block;
-    }
-
-    /* ============================================================
-       ВАРИАНТ 3: ВЕРТИКАЛЬНЫЙ СЕРТИФИКАТ С ДВОЙНОЙ РАМКОЙ (ПО РЕФЕРЕНСУ 3)
-       - Двойная тонкая рамка по периметру листа (в тёплом золотисто-песочном тоне)
-       - Сверху по центру: заголовок «СЕРТИФИКАТ» и курсивный «подлинности»
-       - Ниже: авторский текст / комментарий по центру
-       - Затем: фото картины по центру
-       - Под фото: акцентное имя художника («ORIGINAL ARTWORK BY / ИМЯ ХУДОЖНИКА»)
-       - Ниже: аккуратные линии характеристик с подписями слева
-       - Внизу: подпись художника по центру и строка мастерской / QR или логотип
-       ============================================================ */
+    /* ВАРИАНТ 3: РАМКА (ВЕРТИК.) */
     .cert-sheet.theme-framed-portrait {
-      width: 678px;
-      height: 960px;
-      background: #f6f4ef;
-      color: #23201c;
-      padding: 24px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
-      font-family: 'Cormorant Garamond', 'PT Serif', Georgia, serif;
+      width: 678px; height: 960px; background: #f6f4ef; color: #23201c; padding: 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12); font-family: 'Cormorant Garamond', 'PT Serif', Georgia, serif;
     }
-
     .theme-framed-portrait .cert-border {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border: 1px solid #c5b28a;
-      padding: 26px 42px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      position: relative; width: 100%; height: 100%; border: 1px solid #c5b28a; padding: 26px 42px 22px;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
-
-    .theme-framed-portrait .cert-border::before {
-      content: "";
-      position: absolute;
-      inset: 5px;
-      border: 1px solid #d5c7a7;
-      pointer-events: none;
-    }
-
-    .theme-framed-portrait .cert-header {
-      text-align: center;
-      padding-top: 2px;
-    }
-
+    .theme-framed-portrait .cert-border::before { content: ""; position: absolute; inset: 5px; border: 1px solid #d5c7a7; pointer-events: none; }
+    .theme-framed-portrait .cert-header { text-align: center; padding-top: 2px; }
     .theme-framed-portrait .cert-title {
-      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 24px;
-      font-weight: 500;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      margin: 0;
-      line-height: 1.25;
-      color: #26231f;
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 24px; font-weight: 500;
+      letter-spacing: 0.24em; text-transform: uppercase; margin: 0; line-height: 1.25; color: #26231f;
     }
-
     .theme-framed-portrait .cert-subtitle-inline {
-      display: block;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: 26px;
-      font-weight: 500;
-      letter-spacing: 0.03em;
-      color: #3a342c;
-      margin-top: 2px;
-      line-height: 1.1;
+      display: block; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 26px; font-weight: 500;
+      letter-spacing: 0.03em; color: #3a342c; margin-top: 2px; line-height: 1.1;
     }
-
-    .theme-framed-portrait .cert-comment-slot {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 0;
-      max-height: 48px;
-      overflow: hidden;
-      margin: 14px 0 6px;
-    }
-
-    .theme-framed-portrait .cert-comment {
-      text-align: center;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: 13px;
-      line-height: 1.38;
-      color: #4f4940;
-      max-width: 490px;
-      margin: 0 auto;
-    }
-
-    .theme-framed-portrait .ed-right {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex: 1 1 auto;
-      min-height: 0;
-    }
-
-    .theme-framed-portrait .art-slot {
-      width: 220px;
-      height: 220px;
-      margin: 4px auto 6px;
-      background: #ffffff;
-      border: 1px solid #d6cbb4;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      transition: width 0.15s ease, height 0.15s ease;
-    }
-
-    .theme-framed-portrait .art-slot[data-art-orient="landscape"] {
-      width: 268px;
-      height: 176px;
-    }
-
-    .theme-framed-portrait .art-slot[data-art-orient="portrait"] {
-      width: 182px;
-      height: 242px;
-    }
-
-    .theme-framed-portrait .art-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .theme-framed-portrait .fp-artist-banner {
-      text-align: center;
-      margin: 2px 0 8px;
-    }
-
-    .theme-framed-portrait .fp-artist-kicker {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 8.5px;
-      font-weight: 500;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #6b6356;
-    }
-
-    .theme-framed-portrait .fp-artist-name {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 22px;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #23201c;
-      margin-top: 2px;
-      line-height: 1.15;
-    }
-
-    .theme-framed-portrait .cert-center {
-      display: block;
-      min-width: 0;
-    }
-
-    .theme-framed-portrait .cert-fields {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      min-width: 0;
-    }
-
-    .theme-framed-portrait .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      min-width: 0;
-    }
-
+    .theme-framed-portrait .cert-comment-slot { display: flex; align-items: center; justify-content: center; min-height: 0; max-height: 48px; overflow: hidden; margin: 14px 0 6px; }
+    .theme-framed-portrait .cert-comment { text-align: center; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 13px; line-height: 1.38; color: #4f4940; max-width: 490px; margin: 0 auto; }
+    .theme-framed-portrait .ed-right { display: flex; flex-direction: column; justify-content: space-between; flex: 1 1 auto; min-height: 0; }
+    .theme-framed-portrait .art-slot { width: 220px; height: 220px; margin: 4px auto 6px; background: #ffffff; border: 1px solid #d6cbb4; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .theme-framed-portrait .art-slot[data-art-orient="landscape"] { width: 268px; height: 176px; }
+    .theme-framed-portrait .art-slot[data-art-orient="portrait"] { width: 182px; height: 242px; }
+    .theme-framed-portrait .art-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .theme-framed-portrait .fp-artist-banner { text-align: center; margin: 2px 0 8px; }
+    .theme-framed-portrait .fp-artist-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #23201c; margin-top: 2px; line-height: 1.15; }
+    .theme-framed-portrait .cert-center { display: block; min-width: 0; }
+    .theme-framed-portrait .cert-fields, .theme-framed-portrait .field-group { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
     .theme-framed-portrait .field-line {
-      display: flex;
-      align-items: baseline;
-      gap: 14px;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 14px;
-      line-height: 1.3;
-      color: #23201c;
-      padding-bottom: 5px;
-      border-bottom: 1px solid #9f9686;
-      overflow-wrap: anywhere;
-      word-break: break-word;
+      display: flex; align-items: baseline; gap: 14px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 14px; line-height: 1.3;
+      color: #23201c; padding-bottom: 5px; border-bottom: 1px solid #9f9686; overflow-wrap: anywhere; word-break: break-word;
     }
+    .theme-framed-portrait .field-line strong { flex: 0 0 112px; font-family: 'Montserrat', sans-serif; font-size: 8.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #5f574b; }
+    .theme-framed-portrait .cert-divider { display: none; }
+    .theme-framed-portrait .cert-bottom { display: flex; justify-content: center; align-items: flex-end; margin-top: 8px; }
+    .theme-framed-portrait .sign-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+    .theme-framed-portrait .sign-area { width: 240px; height: 54px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid #8f8677; padding-bottom: 2px; }
+    .theme-framed-portrait .sign-area img { max-height: 50px; max-width: 230px; width: auto; height: auto; object-fit: contain; mix-blend-mode: multiply; display: block; }
+    .theme-framed-portrait .bottom-label { font-family: 'Montserrat', sans-serif; font-size: 8.5px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #4f4940; margin-top: 4px; }
+    .theme-framed-portrait .cert-meta-bar { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-top: 6px; min-height: 36px; }
+    .theme-framed-portrait .workshop-badge { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 9.5px; line-height: 1.35; color: #6f675b; max-width: 360px; }
+    .theme-framed-portrait .logo-slot { flex-shrink: 0; }
+    .theme-framed-portrait .logo-slot img { max-height: 64px; max-width: 130px; width: auto; height: auto; object-fit: contain; display: block; }
 
-    .theme-framed-portrait .field-line strong {
-      flex: 0 0 112px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 8.5px;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #5f574b;
-    }
-
-    .theme-framed-portrait .cert-divider {
-      display: none;
-    }
-
-    .theme-framed-portrait .cert-bottom {
-      display: flex;
-      justify-content: center;
-      align-items: flex-end;
-      margin-top: 8px;
-    }
-
-    .theme-framed-portrait .sign-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-    }
-
-    .theme-framed-portrait .sign-area {
-      width: 240px;
-      height: 54px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      border-bottom: 1px solid #8f8677;
-      padding-bottom: 2px;
-    }
-
-    .theme-framed-portrait .sign-area img {
-      max-height: 50px;
-      max-width: 230px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      mix-blend-mode: multiply;
-      display: block;
-    }
-
-    .theme-framed-portrait .bottom-label {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 8.5px;
-      font-weight: 500;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #4f4940;
-      margin-top: 4px;
-    }
-
-    .theme-framed-portrait .cert-meta-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      margin-top: 6px;
-      min-height: 36px;
-    }
-
-    .theme-framed-portrait .workshop-badge {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 9.5px;
-      line-height: 1.35;
-      color: #6f675b;
-      max-width: 360px;
-    }
-
-    .theme-framed-portrait .logo-slot {
-      flex-shrink: 0;
-    }
-
-    .theme-framed-portrait .logo-slot img {
-      max-height: 64px;
-      max-width: 130px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      display: block;
-    }
-
-    /* ============================================================
-       ВАРИАНТ 4: СОВРЕМЕННЫЙ ВЕРТИКАЛЬНЫЙ СЕРТИФИКАТ (ПО РЕФЕРЕНСУ 4)
-       - Чистый светлый лист без внешней рамки
-       - Сверху слева крупный заголовок в две строки, справа сверху — QR / логотип
-       - Ниже по центру/слева крупное название работы и авторский текст / комментарий
-       - Средняя секция: слева фото картины (с автопропорциями), справа аккуратный список характеристик
-       - Внизу: имя художника + подпись, справа — блок мастерской / логотип
-       ============================================================ */
+    /* ВАРИАНТ 4: СОВРЕМЕННЫЙ (ВЕРТИК.) */
     .cert-sheet.theme-modern-certifier {
-      width: 678px;
-      height: 960px;
-      background: #f7f8fa;
-      color: #1e242b;
-      padding: 44px 48px 40px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
-      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      width: 678px; height: 960px; background: #f7f8fa; color: #1e242b; padding: 44px 48px 40px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12); font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
     }
-
-    .theme-modern-certifier .cert-border {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+    .theme-modern-certifier .cert-border { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+    .theme-modern-certifier .mc-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+    .theme-modern-certifier .cert-header { text-align: left; }
+    .theme-modern-certifier .cert-title, .theme-modern-certifier .cert-subtitle-inline {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 38px; font-weight: 400; line-height: 1.15; letter-spacing: -0.01em; color: #20262d; margin: 0; display: block;
     }
+    .theme-modern-certifier .mc-top-logo { flex-shrink: 0; width: 92px; height: 92px; display: flex; align-items: center; justify-content: center; }
+    .theme-modern-certifier .mc-top-logo img { max-width: 92px; max-height: 92px; width: auto; height: auto; object-fit: contain; display: block; }
+    .theme-modern-certifier .mc-lower-flow { display: flex; flex-direction: column; justify-content: center; gap: 22px; flex: 1 1 auto; padding: 24px 0 16px; }
+    .theme-modern-certifier .mc-artwork-kicker { font-size: 11.5px; font-weight: 400; color: #5d6570; margin-bottom: 8px; }
+    .theme-modern-certifier .mc-artwork-title { font-family: 'Cormorant Garamond', 'PT Serif', Georgia, serif; font-size: 38px; font-weight: 600; line-height: 1.15; color: #1c2127; margin: 0; }
+    .theme-modern-certifier .cert-comment-slot { min-height: 0; max-height: 68px; overflow: hidden; margin: 0; }
+    .theme-modern-certifier .cert-comment { text-align: left; font-family: 'Montserrat', sans-serif; font-size: 12.5px; font-weight: 400; line-height: 1.55; color: #49505a; max-width: 560px; margin: 0; }
+    .theme-modern-certifier .ed-right { display: flex; flex-direction: column; justify-content: flex-start; flex: 0 0 auto; min-height: 0; }
+    .theme-modern-certifier .mc-body-grid { display: grid; grid-template-columns: 236px minmax(0, 1fr); column-gap: 34px; align-items: center; margin: 6px 0 4px; }
+    .theme-modern-certifier .mc-body-grid.no-art { grid-template-columns: 1fr; }
+    .theme-modern-certifier .art-slot { width: 215px; height: 245px; margin: 0 auto; background: #ffffff; border: 1px solid #d5dae2; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .theme-modern-certifier .art-slot[data-art-orient="landscape"] { width: 224px; height: 162px; }
+    .theme-modern-certifier .art-slot[data-art-orient="portrait"] { width: 196px; height: 262px; }
+    .theme-modern-certifier .art-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .theme-modern-certifier .cert-center { display: block; min-width: 0; }
+    .theme-modern-certifier .cert-fields, .theme-modern-certifier .field-group { display: flex; flex-direction: column; gap: 11px; min-width: 0; }
+    .theme-modern-certifier .field-line { font-size: 11.5px; line-height: 1.4; color: #252b33; overflow-wrap: anywhere; word-break: break-word; }
+    .theme-modern-certifier .field-line strong { font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; font-size: 10.5px; color: #20262d; margin-right: 4px; }
+    .theme-modern-certifier .cert-divider { display: none; }
+    .theme-modern-certifier .mc-footer-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-top: auto; padding-top: 8px; }
+    .theme-modern-certifier .mc-sign-block { display: flex; align-items: flex-end; gap: 18px; }
+    .theme-modern-certifier .mc-artist-meta { display: flex; flex-direction: column; gap: 2px; padding-bottom: 4px; }
+    .theme-modern-certifier .mc-artist-label { display: none !important; }
+    .theme-modern-certifier .mc-artist-role { font-size: 11px; color: #5b636e; }
+    .theme-modern-certifier .cert-bottom, .theme-modern-certifier .sign-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+    .theme-modern-certifier .sign-area { width: 150px; height: 54px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 2px; }
+    .theme-modern-certifier .sign-area img { max-height: 50px; max-width: 146px; width: auto; height: auto; object-fit: contain; mix-blend-mode: multiply; display: block; }
+    .theme-modern-certifier .bottom-label, .theme-modern-certifier .cert-meta-bar .logo-slot { display: none !important; }
+    .theme-modern-certifier .cert-meta-bar { display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-end; gap: 4px; max-width: 210px; }
+    .theme-modern-certifier .workshop-badge { font-family: 'Montserrat', sans-serif; font-size: 10px; line-height: 1.35; text-align: right; color: #4f5761; }
 
-    .theme-modern-certifier .mc-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 20px;
-    }
-
-    .theme-modern-certifier .cert-header {
-      text-align: left;
-    }
-
-    .theme-modern-certifier .cert-title {
-      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 38px;
-      font-weight: 400;
-      line-height: 1.15;
-      letter-spacing: -0.01em;
-      text-transform: none;
-      margin: 0;
-      color: #20262d;
-    }
-
-    .theme-modern-certifier .cert-subtitle-inline {
-      display: block;
-      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 38px;
-      font-weight: 400;
-      line-height: 1.15;
-      letter-spacing: -0.01em;
-      color: #20262d;
-      margin-top: 0;
-    }
-
-    .theme-modern-certifier .mc-top-logo {
-      flex-shrink: 0;
-      width: 92px;
-      height: 92px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .theme-modern-certifier .mc-top-logo img {
-      max-width: 92px;
-      max-height: 92px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      display: block;
-    }
-
-    .theme-modern-certifier .mc-lower-flow {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 22px;
-      flex: 1 1 auto;
-      padding: 24px 0 16px;
-    }
-
-    .theme-modern-certifier .mc-artwork-hero {
-      margin: 0;
-    }
-
-    .theme-modern-certifier .mc-artwork-kicker {
-      font-size: 11.5px;
-      font-weight: 400;
-      color: #5d6570;
-      margin-bottom: 8px;
-    }
-
-    .theme-modern-certifier .mc-artwork-title {
-      font-family: 'Cormorant Garamond', 'PT Serif', Georgia, serif;
-      font-size: 38px;
-      font-weight: 600;
-      line-height: 1.15;
-      color: #1c2127;
-      margin: 0;
-    }
-
-    .theme-modern-certifier .cert-comment-slot {
-      min-height: 0;
-      max-height: 68px;
-      overflow: hidden;
-      margin: 0;
-    }
-
-    .theme-modern-certifier .cert-comment {
-      text-align: left;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 12.5px;
-      font-weight: 400;
-      line-height: 1.55;
-      color: #49505a;
-      max-width: 560px;
-      margin: 0;
-    }
-
-    .theme-modern-certifier .ed-right {
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      flex: 0 0 auto;
-      min-height: 0;
-    }
-
-    .theme-modern-certifier .mc-body-grid {
-      display: grid;
-      grid-template-columns: 236px minmax(0, 1fr);
-      column-gap: 34px;
-      align-items: center;
-      margin: 6px 0 4px;
-    }
-
-    .theme-modern-certifier .mc-body-grid.no-art {
-      grid-template-columns: 1fr;
-    }
-
-    .theme-modern-certifier .art-slot {
-      width: 215px;
-      height: 245px;
-      margin: 0 auto;
-      background: #ffffff;
-      border: 1px solid #d5dae2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      transition: width 0.15s ease, height 0.15s ease;
-    }
-
-    .theme-modern-certifier .art-slot[data-art-orient="landscape"] {
-      width: 224px;
-      height: 162px;
-    }
-
-    .theme-modern-certifier .art-slot[data-art-orient="portrait"] {
-      width: 196px;
-      height: 262px;
-    }
-
-    .theme-modern-certifier .art-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .theme-modern-certifier .cert-center {
-      display: block;
-      min-width: 0;
-    }
-
-    .theme-modern-certifier .cert-fields {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      min-width: 0;
-    }
-
-    .theme-modern-certifier .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      min-width: 0;
-    }
-
-    .theme-modern-certifier .field-line {
-      font-size: 11.5px;
-      line-height: 1.4;
-      color: #252b33;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-
-    .theme-modern-certifier .field-line strong {
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      font-size: 10.5px;
-      color: #20262d;
-      margin-right: 4px;
-    }
-
-    .theme-modern-certifier .cert-divider {
-      display: none;
-    }
-
-    .theme-modern-certifier .mc-footer-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 20px;
-      margin-top: auto;
-      padding-top: 8px;
-    }
-
-    .theme-modern-certifier .mc-sign-block {
-      display: flex;
-      align-items: flex-end;
-      gap: 18px;
-    }
-
-    .theme-modern-certifier .mc-artist-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      padding-bottom: 4px;
-    }
-
-    .theme-modern-certifier .mc-artist-label {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      color: #1f242b;
-    }
-
-    .theme-modern-certifier .mc-artist-role {
-      font-size: 11px;
-      color: #5b636e;
-    }
-
-    .theme-modern-certifier .cert-bottom {
-      display: flex;
-      align-items: flex-end;
-    }
-
-    .theme-modern-certifier .sign-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-    }
-
-    .theme-modern-certifier .sign-area {
-      width: 150px;
-      height: 54px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding-bottom: 2px;
-    }
-
-    .theme-modern-certifier .sign-area img {
-      max-height: 50px;
-      max-width: 146px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      mix-blend-mode: multiply;
-      display: block;
-    }
-
-    .theme-modern-certifier .bottom-label {
-      display: none;
-    }
-
-    .theme-modern-certifier .cert-meta-bar {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      justify-content: flex-end;
-      gap: 4px;
-      max-width: 210px;
-    }
-
-    .theme-modern-certifier .workshop-badge {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      line-height: 1.35;
-      text-align: right;
-      color: #4f5761;
-    }
-
-    .theme-modern-certifier .logo-slot img {
-      max-height: 54px;
-      max-width: 120px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      display: block;
-    }
-
-    .theme-modern-certifier .mc-top-logo.hidden {
-      display: none !important;
-    }
-
-    .theme-modern-certifier .cert-meta-bar .logo-slot {
-      display: none !important;
-    }
-
-    /* ============================================================
-       ВАРИАНТ 5: ГОРИЗОНТАЛЬНЫЙ СЕРТИФИКАТ С УГЛОВОЙ РАМКОЙ (ПО РЕФЕРЕНСУ 5)
-       ============================================================ */
+    /* ВАРИАНТ 5: ОРНАМЕНТ (ГОРИЗ.) */
     .cert-sheet.theme-ornate-landscape {
-      width: 960px;
-      height: 678px;
-      background: #fafaf7;
-      color: #171717;
-      padding: 18px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
-      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      width: 960px; height: 678px; background: #fafaf7; color: #171717; padding: 18px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12); font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
     }
-
     .theme-ornate-landscape .cert-border {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border: 2.5px solid #1b1b1b;
-      padding: 24px 48px 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      position: relative; width: 100%; height: 100%; border: 2.5px solid #1b1b1b; padding: 24px 48px 18px;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
-
-    .theme-ornate-landscape .cert-border::before {
-      content: "";
-      position: absolute;
-      inset: 6px;
-      border: 1px solid #2b2b2b;
-      pointer-events: none;
-    }
-
-    .theme-ornate-landscape .ol-corner {
-      position: absolute;
-      width: 24px;
-      height: 24px;
-      border-color: #1b1b1b;
-      border-style: solid;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .theme-ornate-landscape .ol-corner.tl {
-      top: -2px;
-      left: -2px;
-      border-width: 0 2.5px 2.5px 0;
-      border-bottom-right-radius: 14px;
-      background: #fafaf7;
-    }
-
-    .theme-ornate-landscape .ol-corner.tr {
-      top: -2px;
-      right: -2px;
-      border-width: 0 0 2.5px 2.5px;
-      border-bottom-left-radius: 14px;
-      background: #fafaf7;
-    }
-
-    .theme-ornate-landscape .ol-corner.bl {
-      bottom: -2px;
-      left: -2px;
-      border-width: 2.5px 2.5px 0 0;
-      border-top-right-radius: 14px;
-      background: #fafaf7;
-    }
-
-    .theme-ornate-landscape .ol-corner.br {
-      bottom: -2px;
-      right: -2px;
-      border-width: 2.5px 0 0 2.5px;
-      border-top-left-radius: 14px;
-      background: #fafaf7;
-    }
-
-    .theme-ornate-landscape .cert-header {
-      text-align: center;
-      position: relative;
-      z-index: 1;
-    }
-
-    .theme-ornate-landscape .cert-title {
-      font-family: 'Cormorant Garamond', 'PT Serif', Georgia, serif;
-      font-size: 46px;
-      font-weight: 500;
-      line-height: 1.02;
-      letter-spacing: 0.02em;
-      text-transform: none;
-      margin: 0;
-      color: #141414;
-    }
-
-    .theme-ornate-landscape .cert-subtitle-inline {
-      display: block;
-      font-family: 'Cormorant Garamond', 'PT Serif', Georgia, serif;
-      font-size: 28px;
-      font-weight: 400;
-      line-height: 1.1;
-      color: #232323;
-      margin-top: 2px;
-    }
-
-    .theme-ornate-landscape .ol-sub-kicker {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 9.5px;
-      font-weight: 500;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: #4a4a48;
-      margin-top: 5px;
-    }
-
-    .theme-ornate-landscape .cert-comment-slot {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 0;
-      max-height: 48px;
-      overflow: hidden;
-      margin: 22px auto 6px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .theme-ornate-landscape .cert-comment {
-      text-align: center;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10.5px;
-      line-height: 1.45;
-      letter-spacing: 0.03em;
-      color: #363634;
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    .theme-ornate-landscape .ed-right {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex: 1 1 auto;
-      min-height: 0;
-      position: relative;
-      z-index: 1;
-    }
-
-    .theme-ornate-landscape .ol-main-row {
-      display: grid;
-      grid-template-columns: 230px minmax(0, 1fr);
-      column-gap: 36px;
-      align-items: center;
-      padding: 6px 24px;
-      margin: auto 0;
-    }
-
-    .theme-ornate-landscape .ol-main-row.no-art {
-      grid-template-columns: 1fr;
-      justify-items: center;
-    }
-
-    .theme-ornate-landscape .art-slot {
-      width: 215px;
-      height: 215px;
-      margin: 0 auto;
-      background: #ffffff;
-      border: 1px solid #c8c6c0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      transition: width 0.15s ease, height 0.15s ease;
-    }
-
-    .theme-ornate-landscape .art-slot[data-art-orient="landscape"] {
-      width: 230px;
-      height: 168px;
-    }
-
-    .theme-ornate-landscape .art-slot[data-art-orient="portrait"] {
-      width: 184px;
-      height: 236px;
-    }
-
-    .theme-ornate-landscape .art-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .theme-ornate-landscape .cert-center {
-      display: block;
-      min-width: 0;
-    }
-
-    .theme-ornate-landscape .cert-fields {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      min-width: 0;
-    }
-
-    .theme-ornate-landscape .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      min-width: 0;
-    }
-
-    .theme-ornate-landscape .field-line {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 12px;
-      line-height: 1.35;
-      color: #1c1c1c;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-
-    .theme-ornate-landscape .field-line strong {
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      font-size: 10.5px;
-      color: #161616;
-      margin-right: 6px;
-    }
-
-    .theme-ornate-landscape .cert-divider {
-      display: none;
-    }
-
-    .theme-ornate-landscape .ol-sign-strip {
-      display: grid;
-      grid-template-columns: 230px 1fr 310px;
-      align-items: end;
-      column-gap: 24px;
-      padding: 0 24px;
-      margin-top: 6px;
-    }
-
-    .theme-ornate-landscape .ol-sign-strip.no-art {
-      grid-template-columns: 240px 1fr 320px;
-    }
-
-    .theme-ornate-landscape .ol-date-box {
-      display: flex;
-      flex-direction: row;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      border-bottom: 1.2px solid #222222;
-      padding-bottom: 6px;
-      min-height: 34px;
-    }
-
-    .theme-ornate-landscape .ol-date-caption {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #1b1b1b;
-      white-space: nowrap;
-    }
-
-    .theme-ornate-landscape .ol-date-value {
-      font-size: 12px;
-      font-weight: 500;
-      color: #1b1b1b;
-      white-space: nowrap;
-    }
-
-    .theme-ornate-landscape .cert-bottom {
-      grid-column: 3;
-      display: flex;
-      justify-content: center;
-      align-items: flex-end;
-    }
-
-    .theme-ornate-landscape .ol-sign-strip.no-art .cert-bottom {
-      grid-column: 3;
-    }
-
-    .theme-ornate-landscape .sign-col {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-    }
-
-    .theme-ornate-landscape .sign-area {
-      width: 295px;
-      height: 74px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding-bottom: 4px;
-    }
-
-    .theme-ornate-landscape .sign-area img {
-      max-height: 70px;
-      max-width: 285px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      mix-blend-mode: multiply;
-      display: block;
-    }
-
-    .theme-ornate-landscape .bottom-label {
-      font-size: 13px;
-      font-weight: 600;
-      color: #1b1b1b;
-      margin-top: 2px;
-    }
-
-    .theme-ornate-landscape .cert-meta-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
-      padding: 4px 24px 0;
-      min-height: 56px;
-    }
-
-    .theme-ornate-landscape .workshop-badge {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 9.5px;
-      line-height: 1.35;
-      color: #3d3d3b;
-      max-width: 640px;
-    }
-
-    .theme-ornate-landscape .logo-slot {
-      flex-shrink: 0;
-    }
-
-    .theme-ornate-landscape .logo-slot img {
-      max-height: 92px;
-      max-width: 180px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      display: block;
-    }
+    .theme-ornate-landscape .cert-border::before { content: ""; position: absolute; inset: 6px; border: 1px solid #2b2b2b; pointer-events: none; }
+    .theme-ornate-landscape .ol-corner { position: absolute; width: 24px; height: 24px; border-color: #1b1b1b; border-style: solid; pointer-events: none; z-index: 2; }
+    .theme-ornate-landscape .ol-corner.tl { top: -2px; left: -2px; border-width: 0 2.5px 2.5px 0; border-bottom-right-radius: 14px; background: #fafaf7; }
+    .theme-ornate-landscape .ol-corner.tr { top: -2px; right: -2px; border-width: 0 0 2.5px 2.5px; border-bottom-left-radius: 14px; background: #fafaf7; }
+    .theme-ornate-landscape .ol-corner.bl { bottom: -2px; left: -2px; border-width: 2.5px 2.5px 0 0; border-top-right-radius: 14px; background: #fafaf7; }
+    .theme-ornate-landscape .ol-corner.br { bottom: -2px; right: -2px; border-width: 2.5px 0 0 2.5px; border-top-left-radius: 14px; background: #fafaf7; }
+    .theme-ornate-landscape .cert-header { text-align: center; position: relative; z-index: 1; }
+    .theme-ornate-landscape .cert-title { font-family: 'Cormorant Garamond', 'PT Serif', Georgia, serif; font-size: 46px; font-weight: 500; line-height: 1.02; letter-spacing: 0.02em; margin: 0; color: #141414; }
+    .theme-ornate-landscape .cert-subtitle-inline { display: block; font-family: 'Cormorant Garamond', 'PT Serif', Georgia, serif; font-size: 28px; font-weight: 400; line-height: 1.1; color: #232323; margin-top: 2px; }
+    .theme-ornate-landscape .cert-comment-slot { display: flex; align-items: center; justify-content: center; min-height: 0; max-height: 48px; overflow: hidden; margin: 22px auto 6px; position: relative; z-index: 1; }
+    .theme-ornate-landscape .cert-comment { text-align: center; font-family: 'Montserrat', sans-serif; font-size: 10.5px; line-height: 1.45; letter-spacing: 0.03em; color: #363634; max-width: 720px; margin: 0 auto; }
+    .theme-ornate-landscape .ed-right { display: flex; flex-direction: column; justify-content: space-between; flex: 1 1 auto; min-height: 0; position: relative; z-index: 1; }
+    .theme-ornate-landscape .ol-main-row { display: grid; grid-template-columns: 230px minmax(0, 1fr); column-gap: 36px; align-items: center; padding: 6px 24px; margin: auto 0; }
+    .theme-ornate-landscape .ol-main-row.no-art { grid-template-columns: 1fr; justify-items: center; }
+    .theme-ornate-landscape .art-slot { width: 215px; height: 215px; margin: 0 auto; background: #ffffff; border: 1px solid #c8c6c0; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .theme-ornate-landscape .art-slot[data-art-orient="landscape"] { width: 230px; height: 168px; }
+    .theme-ornate-landscape .art-slot[data-art-orient="portrait"] { width: 184px; height: 236px; }
+    .theme-ornate-landscape .art-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .theme-ornate-landscape .cert-center { display: block; min-width: 0; }
+    .theme-ornate-landscape .cert-fields, .theme-ornate-landscape .field-group { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+    .theme-ornate-landscape .field-line { font-family: 'Montserrat', sans-serif; font-size: 12px; line-height: 1.35; color: #1c1c1c; overflow-wrap: anywhere; word-break: break-word; }
+    .theme-ornate-landscape .field-line strong { font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 10.5px; color: #161616; margin-right: 6px; }
+    .theme-ornate-landscape .cert-divider { display: none; }
+    .theme-ornate-landscape .ol-sign-strip { display: grid; grid-template-columns: 230px 1fr 310px; align-items: end; column-gap: 24px; padding: 0 24px; margin-top: 6px; }
+    .theme-ornate-landscape .ol-sign-strip.no-art { grid-template-columns: 240px 1fr 320px; }
+    .theme-ornate-landscape .ol-date-box { display: flex; flex-direction: row; align-items: baseline; justify-content: space-between; gap: 8px; border-bottom: 1.2px solid #222222; padding-bottom: 6px; min-height: 34px; }
+    .theme-ornate-landscape .ol-date-caption { font-size: 11.5px; font-weight: 700; color: #1b1b1b; white-space: nowrap; }
+    .theme-ornate-landscape .ol-date-value { font-size: 12px; font-weight: 500; color: #1b1b1b; white-space: nowrap; }
+    .theme-ornate-landscape .cert-bottom { grid-column: 3; display: flex; justify-content: center; align-items: flex-end; }
+    .theme-ornate-landscape .ol-sign-strip.no-art .cert-bottom { grid-column: 3; }
+    .theme-ornate-landscape .sign-col { width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+    .theme-ornate-landscape .sign-area { width: 295px; height: 74px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; }
+    .theme-ornate-landscape .sign-area img { max-height: 70px; max-width: 285px; width: auto; height: auto; object-fit: contain; mix-blend-mode: multiply; display: block; }
+    .theme-ornate-landscape .bottom-label { font-size: 13px; font-weight: 600; color: #1b1b1b; margin-top: 2px; }
+    .theme-ornate-landscape .cert-meta-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 4px 24px 0; min-height: 56px; }
+    .theme-ornate-landscape .workshop-badge { font-family: 'Montserrat', sans-serif; font-size: 9.5px; line-height: 1.35; color: #3d3d3b; max-width: 640px; }
+    .theme-ornate-landscape .logo-slot { flex-shrink: 0; }
+    .theme-ornate-landscape .logo-slot img { max-height: 92px; max-width: 180px; width: auto; height: auto; object-fit: contain; display: block; }
 
     @media print {
       body { background: #fff; }
       .controls, .format-badge { display: none !important; }
-      .preview-wrap {
-        padding: 0;
-        border: none;
-        background: #fff;
-        min-height: auto;
-        display: block;
-        overflow: visible;
-      }
+      .preview-wrap { padding: 0; border: none; background: #fff; min-height: auto; display: block; overflow: visible; }
       .app { display: block; padding: 0; max-width: none; }
       .stage-scaler { height: auto !important; display: block; overflow: visible; }
-      .cert-sheet {
-        position: static !important;
-        left: auto !important;
-        transform: none !important;
-        box-shadow: none !important;
-        width: 100% !important;
-        height: 100vh !important;
-      }
+      .cert-sheet { position: static !important; left: auto !important; transform: none !important; box-shadow: none !important; width: 100% !important; height: 100vh !important; }
     }
   </style>
 </head>
@@ -1864,7 +731,6 @@
             <header id="classicEdHeader" class="cert-header">
               <h1 class="cert-title">СЕРТИФИКАТ</h1>
               <span class="cert-subtitle-inline">подлинности</span>
-
             </header>
 
             <div class="cert-comment-slot">
@@ -1909,7 +775,7 @@
 
               <div id="mcArtistMeta" class="mc-artist-meta hidden">
                 <div id="mcArtistLabel" class="mc-artist-label"></div>
-                <div class="mc-artist-role">Художник</div>
+                <div class="mc-artist-role">Подпись</div>
               </div>
 
               <footer id="certBottom" class="cert-bottom no-art">
@@ -1938,7 +804,6 @@
     @page { size: A4 landscape; margin: 0; }
   </style>
 
-
   <div id="privacyModalBackdrop" class="privacy-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
     <div class="privacy-modal">
       <h3 id="privacyModalTitle">Политика конфиденциальности</h3>
@@ -1954,7 +819,7 @@
 
   <script>
     let artworkDataUrl = "";
-    let artworkOrientation = "square"; // "landscape" | "portrait" | "square"
+    let artworkOrientation = "square";
     let signDataUrl = "";
     let logoDataUrl = "";
 
@@ -2067,14 +932,22 @@
     }
 
     function updatePreviewScale() {
-      const wrapWidth = Math.max(240, els.previewWrap.clientWidth - 32);
+      const wrapW = els.previewWrap ? els.previewWrap.clientWidth : 0;
+      const vvW = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+      const baseAvail = wrapW > 0 ? wrapW : vvW;
+      const wrapWidth = Math.max(200, baseAvail - 32);
       const { width: baseWidth, height: baseHeight } = getSheetBaseSize();
       const scale = Math.min(1, wrapWidth / baseWidth);
-      const scaledW = Math.round(baseWidth * scale);
-      const scaledH = Math.round(baseHeight * scale);
+      const scaledW = Math.max(1, Math.floor(baseWidth * scale));
+      const scaledH = Math.max(1, Math.floor(baseHeight * scale));
+
       els.stageScaler.style.width = `${scaledW}px`;
       els.stageScaler.style.height = `${scaledH}px`;
-      els.certSheet.style.transform = `translateX(-50%) scale(${scale})`;
+      els.certSheet.style.position = "absolute";
+      els.certSheet.style.top = "0";
+      els.certSheet.style.left = "0";
+      els.certSheet.style.transformOrigin = "0 0";
+      els.certSheet.style.transform = `scale(${scale})`;
     }
 
     function toggleFieldRow(rowEl, spanEl, rawVal) {
@@ -2093,21 +966,36 @@
       return REQUIRED_FIELDS.filter((f) => !els[f.key].value.trim());
     }
 
-    function showValidationIfNeeded(forceShow = false) {
+    function showValidationIfNeeded(forceShow = false, scrollToFirst = false) {
       const missing = getMissingRequired();
+      const hasAnyEmpty = missing.length > 0;
+      const shouldHighlight = forceShow || hasAnyEmpty;
+
       REQUIRED_FIELDS.forEach((f) => {
-        els[f.key].classList.toggle("invalid", forceShow && !els[f.key].value.trim());
+        const isEmpty = !els[f.key].value.trim();
+        const fieldWrapper = els[f.key].closest(".field");
+        els[f.key].classList.toggle("invalid", shouldHighlight && isEmpty);
+        if (fieldWrapper) {
+          fieldWrapper.classList.toggle("is-required-empty", shouldHighlight && isEmpty);
+        }
       });
-      if (forceShow && missing.length > 0) {
+
+      if (hasAnyEmpty) {
         els.validationMsg.textContent =
-          "Заполните обязательные поля: " + missing.map((m) => m.label).join(", ") + ".";
+          "Обязательные поля не могут быть пустыми. Заполните: " +
+          missing.map((m) => m.label).join(", ") +
+          ".";
         els.validationMsg.classList.add("visible");
+        if (forceShow && scrollToFirst) {
+          const firstEl = els[missing[0].key];
+          firstEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          firstEl.focus({ preventScroll: true });
+        }
         return false;
       }
-      if (missing.length === 0) {
-        els.validationMsg.classList.remove("visible");
-      }
-      return missing.length === 0;
+
+      els.validationMsg.classList.remove("visible");
+      return true;
     }
 
     const CANONICAL_NODES = [
@@ -2155,29 +1043,16 @@
       const borderEl = els.certSheet.querySelector(".cert-border");
       const nodes = getCanonicalNodeMap();
 
-      // Сначала извлекаем все канонические узлы в временный фрагмент, чтобы они не потерялись при удалении контейнеров
-      const frag = document.createDocumentFragment();
-      CANONICAL_NODES.forEach((key) => {
-        const node = nodes[key];
-        if (node) frag.appendChild(node);
-      });
-
-      // Удаляем все динамически созданные контейнеры других вариантов
       borderEl.querySelectorAll(
         ".mc-lower-flow, .mc-body-grid, .mc-footer-row, .mc-sign-block, .ol-main-row, .ol-sign-strip, .ol-date-box"
       ).forEach((el) => el.remove());
 
-      // Возвращаем узлы в строгом базовом порядке
-      borderEl.appendChild(nodes.mcTopRow);
-      borderEl.appendChild(nodes.mcArtworkHero);
-      borderEl.appendChild(nodes.olCorner0);
-      borderEl.appendChild(nodes.olCorner1);
-      borderEl.appendChild(nodes.olCorner2);
-      borderEl.appendChild(nodes.olCorner3);
-      borderEl.appendChild(nodes.classicEdHeader);
-      borderEl.appendChild(nodes.commentSlotClassic);
-      borderEl.appendChild(els.edRightStart);
+      CANONICAL_NODES.forEach((key) => {
+        const node = nodes[key];
+        if (node) borderEl.appendChild(node);
+      });
 
+      borderEl.appendChild(els.edRightStart);
       els.edRightStart.appendChild(nodes.certCenter);
       els.edRightStart.appendChild(nodes.edCommentSlot);
       els.edRightStart.appendChild(nodes.edArtSlot);
@@ -2185,7 +1060,6 @@
       els.edRightStart.appendChild(nodes.mcArtistMeta);
       els.edRightStart.appendChild(nodes.certBottom);
       els.edRightStart.appendChild(nodes.metaBar);
-      frag.textContent = "";
 
       els.mcTopRow.classList.add("hidden");
       els.mcArtworkHero.classList.add("hidden");
@@ -2259,9 +1133,8 @@
         els.mcArtworkHero.classList.toggle("hidden", !els.title.value.trim());
         els.mcArtworkTitle.textContent = els.title.value.trim();
 
-        const artistTrimmed = els.artist.value.trim();
-        els.mcArtistMeta.classList.toggle("hidden", !artistTrimmed);
-        els.mcArtistLabel.textContent = artistTrimmed;
+        els.mcArtistMeta.classList.remove("hidden");
+        els.mcArtistLabel.textContent = "";
 
         commentSlotClassic.classList.remove("hidden");
         commentSlotEd.classList.add("hidden");
@@ -2334,66 +1207,67 @@
     }
 
     function render() {
-      syncTemplateSlots();
-      const fmt = getCurrentFormatInfo();
-      els.formatBadge.textContent = `Формат: ${fmt.label} • ${fmt.dims} при сохранении PNG`;
-      els.dynamicPrintStyle.textContent = `@page { size: ${fmt.pageCss}; margin: 0; }`;
+      try {
+        syncTemplateSlots();
+        const fmt = getCurrentFormatInfo();
+        els.formatBadge.textContent = `Формат: ${fmt.label} • ${fmt.dims} при сохранении PNG`;
+        els.dynamicPrintStyle.textContent = `@page { size: ${fmt.pageCss}; margin: 0; }`;
 
-      const vArtist = toggleFieldRow(els.rowArtist, els.docArtist, els.artist.value);
-      const vTitle = toggleFieldRow(els.rowTitle, els.docTitle, els.title.value);
-      const vWorkNum = toggleFieldRow(els.rowWorkNumber, els.docWorkNumber, els.workNumber.value);
-      els.groupTop.classList.toggle("hidden", !(vArtist || vTitle || vWorkNum));
+        const vArtist = toggleFieldRow(els.rowArtist, els.docArtist, els.artist.value);
+        const vTitle = toggleFieldRow(els.rowTitle, els.docTitle, els.title.value);
+        const vWorkNum = toggleFieldRow(els.rowWorkNumber, els.docWorkNumber, els.workNumber.value);
+        els.groupTop.classList.toggle("hidden", !(vArtist || vTitle || vWorkNum));
 
-      const vSize = toggleFieldRow(els.rowSize, els.docSize, els.size.value);
-      const vMedium = toggleFieldRow(els.rowMedium, els.docMedium, els.medium.value);
-      const vDate = toggleFieldRow(els.rowDateCreated, els.docDateCreated, els.dateCreated.value);
-      const vContact = toggleFieldRow(els.rowContact, els.docContact, els.contact.value);
-      els.groupBottom.classList.toggle("hidden", !(vSize || vMedium || vDate || vContact));
+        const vSize = toggleFieldRow(els.rowSize, els.docSize, els.size.value);
+        const vMedium = toggleFieldRow(els.rowMedium, els.docMedium, els.medium.value);
+        const vDate = toggleFieldRow(els.rowDateCreated, els.docDateCreated, els.dateCreated.value);
+        const vContact = toggleFieldRow(els.rowContact, els.docContact, els.contact.value);
+        els.groupBottom.classList.toggle("hidden", !(vSize || vMedium || vDate || vContact));
 
-      els.fpArtistName.textContent = els.artist.value.trim();
+        els.fpArtistName.textContent = els.artist.value.trim();
 
-      const commentVal = els.comment.value.trim();
-      els.docComment.textContent = commentVal;
-      els.docComment.classList.toggle("hidden", !commentVal);
-      els.docCommentEd.textContent = commentVal;
-      els.docCommentEd.classList.toggle("hidden", !commentVal);
+        const commentVal = els.comment.value.trim();
+        els.docComment.textContent = commentVal;
+        els.docComment.classList.toggle("hidden", !commentVal);
+        els.docCommentEd.textContent = commentVal;
+        els.docCommentEd.classList.toggle("hidden", !commentVal);
 
-      const hasArt = Boolean(artworkDataUrl);
-      els.certCenter.classList.toggle("no-art", !hasArt);
-      els.certBottom.classList.toggle("no-art", !hasArt);
-      els.clearArtwork.style.display = hasArt ? "inline-block" : "none";
-      els.artSlot.setAttribute("data-art-orient", artworkOrientation);
-      els.edArtSlot.setAttribute("data-art-orient", artworkOrientation);
-      if (hasArt) {
-        els.docArtImg.src = artworkDataUrl;
-        els.docArtImgEd.src = artworkDataUrl;
-      } else {
-        els.docArtImg.removeAttribute("src");
-        els.docArtImgEd.removeAttribute("src");
+        const hasArt = Boolean(artworkDataUrl);
+        els.certCenter.classList.toggle("no-art", !hasArt);
+        els.certBottom.classList.toggle("no-art", !hasArt);
+        els.clearArtwork.style.display = hasArt ? "inline-block" : "none";
+        els.artSlot.setAttribute("data-art-orient", artworkOrientation);
+        els.edArtSlot.setAttribute("data-art-orient", artworkOrientation);
+        if (hasArt) {
+          els.docArtImg.src = artworkDataUrl;
+          els.docArtImgEd.src = artworkDataUrl;
+        } else {
+          els.docArtImg.removeAttribute("src");
+          els.docArtImgEd.removeAttribute("src");
+        }
+
+        const hasSign = Boolean(signDataUrl);
+        els.docSignImg.classList.toggle("hidden", !hasSign);
+        els.clearSign.style.display = hasSign ? "inline-block" : "none";
+        if (hasSign) els.docSignImg.src = signDataUrl;
+        else els.docSignImg.removeAttribute("src");
+
+        const hasLogo = Boolean(logoDataUrl);
+        els.logoSlot.classList.toggle("hidden", !hasLogo);
+        els.mcTopLogoSlot.classList.toggle("hidden", !hasLogo);
+        els.clearLogo.style.display = hasLogo ? "inline-block" : "none";
+        if (hasLogo) {
+          els.docLogoImg.src = logoDataUrl;
+          els.docTopLogoImg.src = logoDataUrl;
+        } else {
+          els.docLogoImg.removeAttribute("src");
+          els.docTopLogoImg.removeAttribute("src");
+        }
+
+        showValidationIfNeeded(false);
+      } finally {
+        updatePreviewScale();
       }
-
-      const hasSign = Boolean(signDataUrl);
-      els.docSignImg.classList.toggle("hidden", !hasSign);
-      els.clearSign.style.display = hasSign ? "inline-block" : "none";
-      if (hasSign) els.docSignImg.src = signDataUrl;
-      else els.docSignImg.removeAttribute("src");
-
-      const hasLogo = Boolean(logoDataUrl);
-      els.logoSlot.classList.toggle("hidden", !hasLogo);
-      els.mcTopLogoSlot.classList.toggle("hidden", !hasLogo);
-      els.clearLogo.style.display = hasLogo ? "inline-block" : "none";
-      if (hasLogo) {
-        els.docLogoImg.src = logoDataUrl;
-        els.docTopLogoImg.src = logoDataUrl;
-      } else {
-        els.docLogoImg.removeAttribute("src");
-        els.docTopLogoImg.removeAttribute("src");
-      }
-
-      if (els.validationMsg.classList.contains("visible")) {
-        showValidationIfNeeded(true);
-      }
-      updatePreviewScale();
     }
 
     function bindFileInput(inputEl, setter) {
@@ -2444,10 +1318,31 @@
     els.clearLogo.addEventListener("click", () => { logoDataUrl = ""; els.logoInput.value = ""; render(); });
 
     [els.designTemplate, els.paperSize, els.artist, els.title, els.workNumber, els.size, els.medium, els.dateCreated, els.contact, els.comment]
-      .forEach((input) => input.addEventListener("input", render));
+      .forEach((input) => {
+        input.addEventListener("input", render);
+        input.addEventListener("change", render);
+      });
+
+    function triggerFileDownload(href, fileName) {
+      const link = document.createElement("a");
+      link.href = href;
+      link.download = fileName;
+      link.rel = "noopener";
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      setTimeout(() => {
+        link.remove();
+      }, 1000);
+    }
+
+    function getSafeRenderScale(desiredScale) {
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
+      return isMobile ? Math.min(2, desiredScale) : desiredScale;
+    }
 
     els.downloadPng.addEventListener("click", async () => {
-      if (!showValidationIfNeeded(true)) return;
+      if (!showValidationIfNeeded(true, true)) return;
       const fmt = getCurrentFormatInfo();
       const mode = getTemplateMode();
       const { width: baseWidth, height: baseHeight } = getSheetBaseSize();
@@ -2464,17 +1359,36 @@
       els.certSheet.style.boxShadow = "none";
 
       try {
+        if (typeof html2canvas !== "function") {
+          throw new Error("Не загрузился модуль html2canvas");
+        }
+        const renderScale = getSafeRenderScale(fmt.scalePng);
         const canvas = await html2canvas(els.certSheet, {
-          scale: fmt.scalePng,
+          scale: renderScale,
           width: baseWidth,
           height: baseHeight,
           useCORS: true,
+          allowTaint: true,
           backgroundColor: bg,
         });
-        const link = document.createElement("a");
-        link.download = `certificate-${mode}-${els.paperSize.value.toLowerCase()}.png`;
-        link.href = canvas.toDataURL("image/png");
-        link.click();
+        const fileName = `certificate-${mode}-${els.paperSize.value.toLowerCase()}.png`;
+        if (canvas.toBlob) {
+          await new Promise((resolve, reject) => {
+            canvas.toBlob((blob) => {
+              if (!blob) return reject(new Error("Не удалось создать PNG-файл"));
+              const blobUrl = URL.createObjectURL(blob);
+              triggerFileDownload(blobUrl, fileName);
+              setTimeout(() => URL.revokeObjectURL(blobUrl), 15000);
+              resolve();
+            }, "image/png");
+          });
+        } else {
+          triggerFileDownload(canvas.toDataURL("image/png"), fileName);
+        }
+      } catch (err) {
+        els.validationMsg.textContent =
+          "Не удалось скачать PNG: " + (err && err.message ? err.message : "ошибка формирования изображения в браузере.");
+        els.validationMsg.classList.add("visible");
       } finally {
         els.certSheet.style.cssText = prevCss;
         els.stageScaler.style.width = prevScalerW;
@@ -2490,7 +1404,7 @@
     };
 
     els.downloadPdf.addEventListener("click", async () => {
-      if (!showValidationIfNeeded(true)) return;
+      if (!showValidationIfNeeded(true, true)) return;
       const fmt = getCurrentFormatInfo();
       const mode = getTemplateMode();
       const orient = isLandscapeMode(mode) ? "landscape" : "portrait";
@@ -2520,7 +1434,7 @@
       els.certSheet.style.boxShadow = "none";
 
       try {
-        const renderScale = isCompact ? Math.min(2, fmt.scalePng) : fmt.scalePng;
+        const renderScale = getSafeRenderScale(isCompact ? Math.min(2, fmt.scalePng) : fmt.scalePng);
         const canvas = await html2canvas(els.certSheet, {
           scale: renderScale,
           width: baseWidth,
@@ -2538,92 +1452,20 @@
         const suffix = isCompact ? "compact" : "print";
         const fileName = `certificate-${mode}-${els.paperSize.value.toLowerCase()}-${suffix}.pdf`;
 
-        let pdfBlob = null;
-        if (window.jspdf && window.jspdf.jsPDF) {
-          const pdf = new window.jspdf.jsPDF({
-            orientation: orient,
-            unit: "mm",
-            format: sizePair,
-            compress: true,
-          });
-          const imgData = isCompact
-            ? canvas.toDataURL("image/jpeg", 0.85)
-            : canvas.toDataURL("image/png");
-          const imgFormat = isCompact ? "JPEG" : "PNG";
-          pdf.addImage(imgData, imgFormat, 0, 0, sizePair[0], sizePair[1], undefined, isCompact ? "FAST" : "SLOW");
-          pdfBlob = pdf.output("blob");
-        } else {
-          // Фоллбэк: упаковываем JPEG в минимальный корректный PDF-файл без внешних библиотек
-          const jpegDataUrl = canvas.toDataURL("image/jpeg", isCompact ? 0.85 : 0.95);
-          const base64 = jpegDataUrl.split(",")[1] || "";
-          const binStr = atob(base64);
-          const jpgBytes = new Uint8Array(binStr.length);
-          for (let i = 0; i < binStr.length; i++) jpgBytes[i] = binStr.charCodeAt(i);
-
-          const ptW = ((sizePair[0] * 72) / 25.4).toFixed(2);
-          const ptH = ((sizePair[1] * 72) / 25.4).toFixed(2);
-          const pxW = canvas.width;
-          const pxH = canvas.height;
-
-          const enc = new TextEncoder();
-          const chunks = [];
-          const offsets = [0];
-          let totalLen = 0;
-
-          function pushStr(s) {
-            const b = enc.encode(s);
-            chunks.push(b);
-            totalLen += b.length;
-          }
-          function pushBytes(b) {
-            chunks.push(b);
-            totalLen += b.length;
-          }
-
-          pushStr("%PDF-1.4\n");
-
-          offsets.push(totalLen);
-          pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
-
-          offsets.push(totalLen);
-          pushStr("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
-
-          offsets.push(totalLen);
-          pushStr(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${ptW} ${ptH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
-
-          offsets.push(totalLen);
-          pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${pxW} /Height ${pxH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpgBytes.length} >>\nstream\n`);
-          pushBytes(jpgBytes);
-          pushStr("\nendstream\nendobj\n");
-
-          const contentCmd = `q ${ptW} 0 0 ${ptH} 0 0 cm /Im0 Do Q\n`;
-          offsets.push(totalLen);
-          pushStr(`5 0 obj\n<< /Length ${contentCmd.length} >>\nstream\n${contentCmd}endstream\nendobj\n`);
-
-          const xrefStart = totalLen;
-          pushStr(`xref\n0 6\n0000000000 65535 f \n`);
-          for (let i = 1; i <= 5; i++) {
-            pushStr(String(offsets[i]).padStart(10, "0") + " 00000 n \n");
-          }
-          pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
-
-          const fullPdf = new Uint8Array(totalLen);
-          let pos = 0;
-          for (const ch of chunks) {
-            fullPdf.set(ch, pos);
-            pos += ch.length;
-          }
-          pdfBlob = new Blob([fullPdf], { type: "application/pdf" });
-        }
-
+        const pdf = new jsPDF({
+          orientation: orient,
+          unit: "mm",
+          format: sizePair,
+          compress: true,
+        });
+        const imgData = isCompact
+          ? canvas.toDataURL("image/jpeg", 0.85)
+          : canvas.toDataURL("image/png");
+        const imgFormat = isCompact ? "JPEG" : "PNG";
+        pdf.addImage(imgData, imgFormat, 0, 0, sizePair[0], sizePair[1], undefined, isCompact ? "FAST" : "SLOW");
+        const pdfBlob = pdf.output("blob");
         const blobUrl = URL.createObjectURL(pdfBlob);
-        const link = document.createElement("a");
-        link.href = blobUrl;
-        link.download = fileName;
-        link.rel = "noopener";
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
+        triggerFileDownload(blobUrl, fileName);
         setTimeout(() => URL.revokeObjectURL(blobUrl), 15000);
       } catch (err) {
         els.validationMsg.textContent =
@@ -2636,7 +1478,6 @@
         updatePreviewScale();
       }
     });
-
 
     const privacyModalBackdrop = document.getElementById("privacyModalBackdrop");
     const openPrivacyModalBtn = document.getElementById("openPrivacyModal");
@@ -2660,9 +1501,6 @@
       });
     }
 
-
-    // Конфиг счётчика посещений (по аналогии с ботом/сервисом статистики для калькулятора):
-    // Если задать TELEMETRY_ENDPOINT, при открытии страницы отправляется обезличенный ping без ПДн.
     const TELEMETRY_CONFIG = {
       enabled: true,
       endpoint: "https://script.google.com/macros/s/AKfycbzG597LP2Bikk5mbLT-gpxcr-w9Syq0qCltgZnZ7Jq_Qxb0NkPYqtbCKvot1vKczxE3/exec",
@@ -2684,15 +1522,7 @@
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: payload,
             keepalive: true,
-          }).catch(() => {
-            if (navigator.sendBeacon) {
-              const blob = new Blob([payload], { type: "text/plain;charset=utf-8" });
-              navigator.sendBeacon(TELEMETRY_CONFIG.endpoint, blob);
-            }
-          });
-        } else if (navigator.sendBeacon) {
-          const blob = new Blob([payload], { type: "text/plain;charset=utf-8" });
-          navigator.sendBeacon(TELEMETRY_CONFIG.endpoint, blob);
+          }).catch(() => {});
         }
       } catch (_) {}
     }
@@ -2700,8 +1530,14 @@
     sendAnonymousVisitPing();
 
     window.addEventListener("resize", updatePreviewScale);
+    window.addEventListener("orientationchange", () => setTimeout(updatePreviewScale, 120));
+    window.addEventListener("load", () => {
+      render();
+      updatePreviewScale();
+    });
 
     render();
+    requestAnimationFrame(updatePreviewScale);
   </script>
 </body>
 </html>
